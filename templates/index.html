@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashStore</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="page">
+        <div class="topbar">
+            <label class="language-label" for="languageSelector" data-i18n="languageLabel">Language</label>
+            <select id="languageSelector" aria-label="Language selector">
+                <option value="en">English</option>
+                <option value="pt">Português</option>
+                <option value="it">Italiano</option>
+            </select>
+        </div>
+
+        <section class="hero">
+            <div>
+                <p class="tag" data-i18n="projectTag">Final Project • Algorithm Analysis and Design</p>
+                <h1>HashStore</h1>
+                <p class="subtitle" data-i18n="subtitle">
+                    A lightweight NoSQL database implemented with a custom Hash Table,
+                    collision handling, and performance analysis.
+                </p>
+            </div>
+
+            <div class="stats" aria-label="Hash table statistics">
+                <div><span id="size">0</span><small data-i18n="recordsMetric">records</small></div>
+                <div><span id="collisions">0</span><small data-i18n="collisionsMetric">collisions</small></div>
+                <div><span id="load">0.00</span><small data-i18n="loadFactorMetric">load factor</small></div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h2 data-i18n="insertTitle">Insert / Update</h2>
+                <input id="key" data-i18n-placeholder="keyPlaceholder" placeholder="Key, e.g. student_01">
+                <input id="value" data-i18n-placeholder="valuePlaceholder" placeholder="Value, e.g. Danilo">
+                <button onclick="insertItem()" data-i18n="saveRecordButton">Save record</button>
+            </div>
+
+            <div class="card">
+                <h2 data-i18n="searchTitle">Search</h2>
+                <input id="searchKey" data-i18n-placeholder="searchPlaceholder" placeholder="Type the key">
+                <button onclick="searchItem()" data-i18n="searchButton">Search</button>
+                <p id="searchResult" class="result" aria-live="polite"></p>
+            </div>
+
+            <div class="card">
+                <h2 data-i18n="persistenceTitle">Persistence</h2>
+                <button onclick="saveDatabase()" data-i18n="saveDatabaseButton">Save to file</button>
+                <button onclick="loadDatabase()" data-i18n="loadDatabaseButton">Load from file</button>
+                <button onclick="runBenchmark()" data-i18n="benchmarkButton">Run benchmark</button>
+            </div>
+        </section>
+
+        <section class="card table-card">
+            <div class="table-head">
+                <h2 data-i18n="recordsTitle">Stored records</h2>
+                <button class="secondary" onclick="loadItems()" data-i18n="refreshButton">Refresh list</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="keyColumn">Key</th>
+                            <th data-i18n="valueColumn">Value</th>
+                            <th data-i18n="actionColumn">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 data-i18n="systemOutputTitle">System output</h2>
+            <pre id="log" aria-live="polite">System started.</pre>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
